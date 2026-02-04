@@ -1,0 +1,21 @@
+{
+  "name": "url-shortening-service",
+  "version": "0.0.1",
+  "description": "",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node --watch index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^25.2.0"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.9",
+    "hono": "^4.11.7"
+  }
+}
