@@ -1,21 +1,33 @@
 {
+  "$schema": "https://json.schemastore.org/package",
   "name": "url-shortening-service",
   "version": "0.0.1",
-  "description": "",
-  "exports": {
-    ".": "./index.ts"
-  },
+  "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --watch index.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "private": true,
-  "devDependencies": {
-    "@types/node": "^25.2.0"
+    "dev": "node --watch service/server.ts",
+    "start": "NODE_ENV=production node service/server.ts",
+    "build:client": "vite build",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "test": "vitest --disable-console-intercept"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.9",
-    "hono": "^4.11.7"
+    "@hono/standard-validator": "^0.2.2",
+    "@js-temporal/polyfill": "^0.5.1",
+    "hono": "^4.11.7",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "oxfmt": "^0.28.0",
+    "oxlint": "^1.43.0",
+    "oxlint-tsgolint": "^0.11.4",
+    "typescript": "npm:@typescript/native-preview@^7.0.0-dev.20260205.1",
+    "vite": "npm:rolldown-vite@^7.3.1",
+    "vitest": "^4.0.18"
   }
 }

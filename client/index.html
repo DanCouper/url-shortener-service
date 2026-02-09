@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>URL Shortener</title>
+  </head>
+  <body>
+    <h1>URL Shortener</h1>
+    <form id="create-form">
+      <label>
+        Long URL:
+        <input id="url-input" type="url" required />
+      </label>
+      <button type="submit">Shorten</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+    const form = document.getElementById("create-form");
+    const input = document.getElementById("url-input");
+    const result = document.getElementById("result");
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = input?.value?.trim();
+      if (!value) return;
+
+      try {
+        new URL(value);
+      } catch {
+        result.textContent = "Invalid URL.";
+        return;
+      }
+
+      try {
+        const res = await fetch("/createurl", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ longUrl: value }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          result.textContent = data.error ?? "Failed to shorten URL.";
+          return;
+        }
+
+        const shortUrlPath = `/${data.shortUrl}`;
+        const fullShortUrl = `${window.location.origin}${shortUrlPath}`;
+
+        result.innerHTML = `
+          <p>Short URL: <a href="${shortUrlPath}" target="_blank" rel="noreferrer">${fullShortUrl}</a></p>
+          <p><a href="${shortUrlPath}/stats" target="_blank" rel="noreferrer">Stats</a></p>
+        `;
+      } catch (err) {
+        console.error(err);
+        result.textContent = "Request failed.";
+      }
+    });
+    </script>
+  </body>
+</html>
